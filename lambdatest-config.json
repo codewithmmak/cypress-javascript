@@ -23,7 +23,7 @@
       "cypress_config_file": "cypress.json",
       "build_name": "Cypress Testing 1",
       "parallels": 2,
-      "specs": "./test/cypress/integration/*.spec.js",
+      "specs": "./cypress/e2e/**/*.cy.js",
       "ignore_files": "",
       "npm_dependencies": {
          "cypress": "6.9.1"

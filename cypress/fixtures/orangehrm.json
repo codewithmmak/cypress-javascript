@@ -1,0 +1,41 @@
+{
+  "routes": {
+    "login": "/web/index.php/auth/login",
+    "passwordReset": "/web/index.php/auth/requestPasswordResetCode",
+    "dashboard": "/web/index.php/dashboard/index",
+    "adminUsers": "/web/index.php/admin/viewSystemUsers"
+  },
+  "login": {
+    "title": "OrangeHRM",
+    "heading": "Login",
+    "logoAlts": ["orangehrm-logo", "company-branding"],
+    "invalidCredentials": { "username": "NotAUser", "password": "wrongpass" },
+    "messages": { "required": "Required", "invalid": "Invalid credentials" }
+  },
+  "passwordReset": {
+    "heading": "Reset Password"
+  },
+  "dashboard": {
+    "title": "OrangeHRM",
+    "breadcrumb": "Dashboard",
+    "menuItems": [
+      "Admin",
+      "PIM",
+      "Leave",
+      "Time",
+      "Recruitment",
+      "My Info",
+      "Performance",
+      "Dashboard",
+      "Directory",
+      "Maintenance",
+      "Claim",
+      "Buzz"
+    ]
+  },
+  "adminUsers": {
+    "heading": "System Users",
+    "searchUsername": "Admin",
+    "unknownUsername": "zz-no-such-user-9371"
+  }
+}

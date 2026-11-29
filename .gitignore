@@ -8,3 +8,10 @@ downloads/*
 test-report/*
 cypress-combined-report.json
 test.zip
+# Generated reports, screenshots and videos. Never commit.
+reports/
+cypress/screenshots/
+cypress/videos/
+
+# Local secrets. Copy .env.example to .env.
+.env

@@ -1,85 +1,90 @@
 ![Cypress and JavaScript](./images/cypress-javascript.png?raw=true "Cypress and JavaScript")
 
-# Cypress and JavaScript Test Automation Examples
-This is sample Test Automation framework designed using Cypress and JavaScript. And in this framework we will see some basic working examples for learning.
+# Cypress and JavaScript Test Automation Framework
+
+A sample end-to-end framework built with Cypress 16 and JavaScript. It follows the same principles as
+[playwright-javascript](https://github.com/codewithmmak/playwright-javascript): environment config, tagged suites,
+a read-only production guard, page objects, quality gates, and CI. Cypress-specific mechanisms are used throughout.
 
 ## Features
-* This automation framework is designed using Cypress.
-* JavaScript is used as scripting language.
-* Reporting is implemented using `mochawesome-report-generator` npm module. This generates the report in html. Also it captures the screenshots.
 
-## To Get Started
+- Environments selected with `TEST_ENV` (`dev`, `qa`, `staging`, `production`), see [docs/environments.md](docs/environments.md)
+- Tags `@smoke`, `@integration`, `@prod`, see [docs/tagging.md](docs/tagging.md)
+- Read-only production guard: only `@prod` tests run against production
+- Login once per run with `cy.session` (`cy.login()`)
+- ESLint, Prettier, Husky, and lint-staged
+- Mochawesome HTML and JSON reports
+- GitHub Actions workflows for PR, nightly, and production smoke runs
 
-### Pre-requisites
-* Download and install Chrome or Firefox browser.
-* Download and install Node.js
-* Download and install any Text Editor like Visual Code/Sublime/Brackets
+## Prerequisites
 
-### Setup Scripts 
-* Clone the repository into a folder
-* Go to Project root directory and install Dependency: `npm install`
-* All the dependencies from package.json and ambient typings would be installed in node_modules folder.
+- [Bun](https://bun.sh) 1.1 or later
+- Node.js 20 or later (Cypress requires it)
+- Chrome or Firefox
 
-### How to execute Cypress Tests with Cypress Test Runner?
-* Open Terminal
-* Enter `cypress open`
-    * This will open Test Runner window
-* Click on `Run all specs` button or double click on any of the spec.
-    * This will open a browser instance and run the tests. 
-    * As and when you save your tests, it will automatically run the tests. 
-    * With this you can watch the result as and when you write line of code.
+## Setup
 
-### How to run all Cypress Tests using Cypress Test Runner using npm command?
-* Open Terminal and enter command: `npm test`
-* Double click the test you want to run.
+```bash
+bun install            # installs dependencies and activates the Husky hook
+cp .env.example .env   # then fill in E2E_USERNAME and E2E_PASSWORD
+bunx cypress install   # downloads the Cypress binary if it is missing
+```
 
-### How to run all Cypress Tests using CLI?
-* Open Terminal and enter command: `npm run test:cli`
+## Running tests
 
-### How to Run Test for single spec
-* Open Terminal and enter command: `cypress run --spec 'test/cypress/integration/checkboxes.spec.js'`
+| Command                    | What it runs                                                         |
+| -------------------------- | -------------------------------------------------------------------- |
+| `bun run test`             | Opens the Cypress Test Runner (interactive)                          |
+| `bun run test:cli`         | All specs, headed, Chrome                                            |
+| `bun run test:smoke`       | `@smoke` tests                                                       |
+| `bun run test:integration` | `@integration` tests                                                 |
+| `bun run test:prod`        | `@prod` tests (safe for production)                                  |
+| `bun run test:nightly`     | `@smoke` and `@integration`                                          |
+| `bun run test:qa`          | Any target: `test:dev`, `test:qa`, `test:staging`, `test:production` |
 
-### How to Run Test with specific browser
-* Open Terminal and enter command: `cypress run --browser chrome`
+Run one spec:
 
-### How to Run Test with headed browser
-* Open Terminal and enter command: `cypress run --headed --browser chrome`
+```bash
+bunx cypress run --spec "cypress/e2e/auth/login.cy.js"
+```
 
-### Console Test Results
-![Cypress and JavaScript Test Result](./images/console-test-results.PNG?raw=true "Cypress and JavaScript Console Test Result")
+Choose an environment for one run:
 
-### How to Generate HTML Report
-* Open Terminal and enter command: `npm run create:html:report`
-* Go to `test-report` folder and you will find the html report
+```bash
+TEST_ENV=qa bun run test:smoke
+```
 
-![Cypress and JavaScript Test Result](./images/html-test-report.PNG?raw=true "Cypress and JavaScript HTML Test Report")
+## Reports
 
-### How to Update local npm packages
-* Go to Project root directory and run command: `npm update`
+Reports are written under `reports/` (Mochawesome HTML and JSON, screenshots on failure). They are git-ignored.
+
+## Quality checks
+
+```bash
+bun run format:check
+bun run lint
+bun run ci:verify      # format check, lint, then the CI run
+```
+
+## Documentation
+
+- [AGENTS.md](AGENTS.md): guardrails for AI-assisted changes
+- [docs/](docs/README.md): architecture, environments, tagging, writing tests, guardrails, CI/CD
 
 ## Run tests on LambdaTest
 
-### How to configure test to run on LambdaTest
-* Open `lambdatest-config.json`
-* Update `lambdatest_auth` node with your `username` and `access_key` which can be found when you log into you LambdaTest `https://accounts.lambdatest.com/login`
-* Update `browsers` node with the browser/os name on which you want to run the tests
-* Update `run_settings` with 
-    - `parallels` number of instances you want to run the tests in parallel
-    - `specs` path where you have your specs
-
-### How to Run Test on LambdaTest
-* Open Terminal and enter command: `lambdatest-cypress run`
-
-### LambdaTest Results
-![Lambda Test Result](./images/lambdatest-test-results.PNG?raw=true "Lambda Test Result")
+`lambdatest-config.json` and `lambdatest-cypress-cli` are kept from the original project. Set
+`LAMBDATEST_USERNAME` and `LAMBDATEST_ACCESS_KEY` as environment variables, not in the file. Then run
+`lambdatest-cypress run`. Note: the `specs` path in `lambdatest-config.json` still points at the legacy
+`test/cypress` folder and needs updating before it is used.
 
 ## Troubleshooting
-* Issue 01: If you see error:
-    node_modules\.bin\cypress : File D:\CypressAutomation\node_modules\.bin\cypress. cannot be loaded because running scripts is disabled on this system. For more information, see about_Execution_Policies at https:/go.microsoft.com/fwlink/?LinkID=135170.
 
-    Solution:
-    - Open `Windows PowerShell` as Administrator
-    - Enter `Set-ExecutionPolicy RemoteSigned` and hit enter key
-    - Type `Y` and hit enter key
+- **`running scripts is disabled` on Windows PowerShell**: run `Set-ExecutionPolicy RemoteSigned` as Administrator.
+- **`Set E2E_USERNAME and E2E_PASSWORD`**: copy `.env.example` to `.env` and fill in the values.
+- **`Cypress.env() was removed`**: use `Cypress.expose()` for non-sensitive values and `cy.env()` for secrets.
+
 ## References
-* https://www.tutorialspoint.com/questions/category/cypress
+
+- https://docs.cypress.io
+- https://www.npmjs.com/package/@cypress/grep
