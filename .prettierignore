@@ -1,0 +1,18 @@
+# Generated or installed output
+node_modules/
+reports/
+cypress/videos/
+cypress/screenshots/
+.husky/_/
+
+# Test data copied verbatim
+cypress/fixtures/test-data/
+package-lock.json
+bun.lock
+
+# Legacy config files kept in their original formatting until the migration cleanup
+cypress.json
+cypress.env.json
+lambdatest-config.json
+renovate.json
+.impeccable/
